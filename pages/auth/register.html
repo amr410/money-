@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Register | Money@</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- DaisyUI -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+
+  <body class="min-h-screen bg-white text-slate-800">
+    <main class="min-h-screen grid lg:grid-cols-2">
+      <!-- LEFT SIDE: BRANDING -->
+      <section
+        class="hidden lg:flex flex-col justify-between bg-linear-to-br from-emerald-800 via-emerald-700 to-emerald-900 text-white p-12 xl:p-16 relative overflow-hidden"
+      >
+        <!-- Decorative Shapes -->
+        <div
+          class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500 opacity-20"
+        ></div>
+        <div
+          class="absolute -bottom-40 -right-20 w-96 h-96 rounded-full bg-emerald-400 opacity-20"
+        ></div>
+
+        <!-- Logo -->
+        <a
+          href="../../index.html"
+          class="text-3xl font-extrabold relative z-10"
+        >
+          money<span class="text-emerald-300">@</span>
+        </a>
+
+        <!-- Main Content -->
+        <div class="relative z-10 max-w-lg">
+          <span
+            class="inline-block bg-white/10 border border-white/20 rounded-full px-4 py-2 text-sm mb-6"
+          >
+            Start your financial journey
+          </span>
+
+          <h1 class="text-5xl xl:text-6xl font-extrabold leading-tight mb-6">
+            Build better
+            <span class="text-emerald-300">money habits.</span>
+          </h1>
+
+          <p class="text-emerald-100 text-lg leading-relaxed mb-12">
+            Take the first step toward financial clarity. Organize your income,
+            track your expenses, and make every financial decision count.
+          </p>
+
+          <!-- Financial Preview -->
+          <div
+            class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-3xl p-7 shadow-2xl"
+          >
+            <div class="flex justify-between items-center mb-7">
+              <div>
+                <p class="text-emerald-100 text-sm">Monthly Savings</p>
+                <h2 class="text-3xl font-bold mt-2">$1,250.00</h2>
+              </div>
+
+              <div
+                class="bg-emerald-400/20 text-emerald-200 rounded-xl px-3 py-2 text-sm"
+              >
+                +18.2%
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <div class="flex justify-between text-sm mb-3">
+                <span class="text-emerald-100">Savings Goal</span>
+                <span class="font-semibold">75%</span>
+              </div>
+
+              <div class="w-full h-3 rounded-full bg-white/20 overflow-hidden">
+                <div class="h-full w-3/4 bg-emerald-300 rounded-full"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mt-6">
+              <div class="bg-white/10 rounded-2xl p-4">
+                <p class="text-emerald-100 text-sm">Income</p>
+                <p class="text-xl font-bold mt-2">$4,500</p>
+              </div>
+
+              <div class="bg-white/10 rounded-2xl p-4">
+                <p class="text-emerald-100 text-sm">Expenses</p>
+                <p class="text-xl font-bold mt-2">$2,100</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Text -->
+        <p class="text-emerald-200 text-sm relative z-10">
+          © 2026 Money@. All rights reserved.
+        </p>
+      </section>
+
+      <!-- RIGHT SIDE: REGISTER FORM -->
+      <section
+        class="flex flex-col justify-between min-h-screen px-6 py-8 sm:px-12 lg:px-16"
+      >
+        <!-- Mobile Logo -->
+        <div class="lg:hidden">
+          <a
+            href="../../index.html"
+            class="text-3xl font-extrabold text-emerald-700"
+          >
+            money@
+          </a>
+        </div>
+
+        <div class="flex flex-1 items-center justify-center py-10">
+          <div class="w-full max-w-md">
+            <!-- Heading -->
+            <div class="mb-8">
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700 text-2xl mb-6"
+              >
+                +
+              </div>
+
+              <h2
+                class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3"
+              >
+                Create Your Account
+              </h2>
+
+              <p class="text-slate-500">
+                Join Money@ and start managing your finances today.
+              </p>
+            </div>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="space-y-5">
+              <!-- Full Name -->
+              <div>
+                <label for="fullName" class="block font-semibold text-sm mb-2">
+                  Full Name
+                </label>
+
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  required
+                  class="input w-full h-12 bg-slate-50 border-slate-200 focus:outline-emerald-600"
+                />
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label for="email" class="block font-semibold text-sm mb-2">
+                  Email Address
+                </label>
+
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="example@email.com"
+                  autocomplete="email"
+                  required
+                  class="input w-full h-12 bg-slate-50 border-slate-200 focus:outline-emerald-600"
+                />
+              </div>
+
+              <!-- Password -->
+              <div>
+                <label for="password" class="block font-semibold text-sm mb-2">
+                  Password
+                </label>
+
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                  class="input w-full h-12 bg-slate-50 border-slate-200 focus:outline-emerald-600"
+                />
+              </div>
+
+              <!-- Confirm Password -->
+              <div>
+                <label
+                  for="confirmPassword"
+                  class="block font-semibold text-sm mb-2"
+                >
+                  Confirm Password
+                </label>
+
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  placeholder="Confirm your password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                  class="input w-full h-12 bg-slate-50 border-slate-200 focus:outline-emerald-600"
+                />
+              </div>
+
+              <!-- Terms -->
+              <label
+                class="flex items-start gap-3 cursor-pointer text-sm text-slate-500"
+              >
+                <input
+                  type="checkbox"
+                  id="terms"
+                  required
+                  class="checkbox checkbox-success checkbox-sm mt-0.5"
+                />
+
+                <span>
+                  I agree to the
+                  <a href="#" class="text-emerald-700 font-semibold">
+                    Terms of Service
+                  </a>
+                  and
+                  <a href="#" class="text-emerald-700 font-semibold">
+                    Privacy Policy </a
+                  >.
+                </span>
+              </label>
+
+              <!-- Register Button -->
+              <button
+                data-register-btn
+                type="submit"
+                class="btn w-full h-12 bg-emerald-700 hover:bg-emerald-800 text-white border-none text-base"
+              >
+                Create Account
+                <span>→</span>
+              </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="flex items-center gap-4 my-7">
+              <div class="h-px bg-slate-200 flex-1"></div>
+              <span class="text-sm text-slate-400">OR</span>
+              <div class="h-px bg-slate-200 flex-1"></div>
+            </div>
+
+            <!-- Login Link -->
+            <p class="text-center text-sm text-slate-500">
+              Already have an account?
+
+              <a
+                href="login.html"
+                class="text-emerald-700 font-bold hover:text-emerald-800"
+              >
+                Login
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-400 mt-8">
+          <a href="../index.html" class="hover:text-emerald-700"> Home </a>
+
+          <span class="mx-2">·</span>
+
+          <span>© 2026 Money@</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="register.js"></script>
+  </body>
+</html>
