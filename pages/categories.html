@@ -2,18 +2,243 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>categories</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/daisyui@5"
-      rel="stylesheet"
-      type="text/css"
-    />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transactions</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
-  <body class="h-screens">
-    <div class="flex justify-center items-center">categories</div>
+
+  <body class="bg-[#f6f8f9] text-[#16202a] text-sm font-sans">
+    <!-- Dialog: Add / Edit Transaction -->
+    <dialog
+      id="form"
+      class="m-auto w-[min(340px,92vw)] rounded-xl border-0 p-5 backdrop:bg-black/40"
+    >
+      <form method="dialog" class="grid gap-3">
+        <h3 id="formTitle" class="text-lg font-bold"></h3>
+
+        <input
+          name="date"
+          type="date"
+          required
+          class="w-full rounded-lg border border-[#e8ecee] p-2.5 outline-none focus:border-[#12995f]"
+        />
+        <input
+          name="desc"
+          placeholder="Description"
+          required
+          class="w-full rounded-lg border border-[#e8ecee] p-2.5 outline-none focus:border-[#12995f]"
+        />
+        <input
+          name="cat"
+          placeholder="Category"
+          required
+          class="w-full rounded-lg border border-[#e8ecee] p-2.5 outline-none focus:border-[#12995f]"
+        />
+
+        <select
+          name="type"
+          class="w-full rounded-lg border border-[#e8ecee] p-2.5 outline-none"
+        >
+          <option>Income</option>
+          <option>Expense</option>
+        </select>
+
+        <input
+          name="amount"
+          type="number"
+          min="0.01"
+          step="0.01"
+          placeholder="Amount"
+          required
+          class="w-full rounded-lg border border-[#e8ecee] p-2.5 outline-none focus:border-[#12995f]"
+        />
+
+        <div class="flex justify-end gap-2">
+          <button
+            type="button"
+            class="ghost rounded-lg bg-[#e8ecee] px-4 py-2.5"
+            data-close
+          >
+            Cancel
+          </button>
+          <button
+            class="add rounded-lg bg-[#12995f] px-4 py-2.5 font-semibold text-white"
+          >
+            Save
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Dialog: Delete Confirmation -->
+    <dialog
+      id="ask"
+      class="m-auto w-[min(340px,92vw)] rounded-xl border-0 p-5 backdrop:bg-black/40"
+    >
+      <p>Delete this transaction?</p>
+      <br />
+      <div class="flex justify-end gap-2">
+        <button class="ghost rounded-lg bg-[#e8ecee] px-4 py-2.5" data-close>
+          Cancel
+        </button>
+        <button
+          class="add rounded-lg bg-[#12995f] px-4 py-2.5 font-semibold text-white"
+          id="yes"
+        >
+          Delete
+        </button>
+      </div>
+    </dialog>
+
+    <div
+      class="grid min-h-screen grid-cols-[200px_1fr] max-[700px]:grid-cols-[60px_1fr]"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="flex flex-col gap-1.5 bg-[#0b6b45] p-5 text-white max-[700px]:px-2.5"
+      >
+        <div class="mb-5 mx-2 text-[22px] font-extrabold max-[700px]:text-xs">
+          money@
+        </div>
+
+        <a
+          href="dashboard.html"
+          class="flex items-center gap-2.5 rounded-lg px-3 py-3 hover:bg-[#12995f] max-[700px]:justify-center"
+        >
+          <i data-lucide="home"></i>
+          <span class="max-[700px]:hidden">Dashboard</span>
+        </a>
+
+        <a
+          href="#"
+          class="active flex items-center gap-2.5 rounded-lg bg-[#12995f] px-3 py-3 max-[700px]:justify-center"
+        >
+          <i data-lucide="arrow-left-right"></i>
+          <span class="max-[700px]:hidden">Transactions</span>
+        </a>
+
+        <a
+          href="budget.html"
+          class="flex items-center gap-2.5 rounded-lg px-3 py-3 hover:bg-[#12995f] max-[700px]:justify-center"
+        >
+          <i data-lucide="wallet"></i>
+          <span class="max-[700px]:hidden">Budget</span>
+        </a>
+
+        <a
+          href="#"
+          class="mt-auto flex items-center gap-2.5 rounded-lg px-3 py-3 hover:bg-[#12995f] max-[700px]:justify-center"
+        >
+          <i data-lucide="log-out"></i>
+          <span class="max-[700px]:hidden">Log Out</span>
+        </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="min-w-0 px-6 py-3.5 max-[700px]:px-3">
+        <!-- Header -->
+        <header class="mb-6 flex items-center gap-4">
+          <label
+            class="flex flex-1 items-center gap-2 rounded-lg bg-white px-3 py-2.5"
+          >
+            <i data-lucide="search"></i>
+            <input
+              id="q"
+              placeholder="Search..."
+              class="w-full border-0 outline-none"
+            />
+          </label>
+
+          <button class="plain" id="bell" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+
+          <button class="user plain flex items-center gap-2">
+            <div
+              class="avatar grid size-[30px] place-items-center rounded-full bg-[#0b6b45] font-bold text-white"
+            >
+              A
+            </div>
+            <span class="max-[700px]:hidden">Amr Ahmed ▾</span>
+          </button>
+
+          <div
+            class="menu absolute right-6 top-14 z-10 rounded-lg border border-[#e8ecee] bg-white p-3"
+            id="menu"
+            hidden
+          ></div>
+        </header>
+
+        <section id="page" hidden></section>
+
+        <div id="tx">
+          <!-- Page Title -->
+          <div class="title flex items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-bold">Transactions</h1>
+              <p class="mt-1 text-[#6b7680]">Manage your income and expenses</p>
+            </div>
+
+            <button
+              class="add flex items-center gap-1.5 rounded-lg bg-[#12995f] px-4 py-2.5 font-semibold text-white hover:bg-[#0b6b45]"
+            >
+              <i data-lucide="plus"></i>
+              Add Transaction
+            </button>
+          </div>
+
+          <!-- Filters -->
+          <div class="tabs my-[18px] flex gap-2">
+            <button
+              class="on rounded-full bg-[#0b6b45] px-[18px] py-2 font-semibold text-white"
+              data-filter="all"
+            >
+              All
+            </button>
+            <button
+              class="rounded-full bg-white px-[18px] py-2 font-semibold hover:bg-gray-100"
+              data-filter="Income"
+            >
+              Income
+            </button>
+            <button
+              class="rounded-full bg-white px-[18px] py-2 font-semibold hover:bg-gray-100"
+              data-filter="Expense"
+            >
+              Expense
+            </button>
+          </div>
+
+          <!-- Transactions Table -->
+          <div
+            class="card overflow-x-auto rounded-xl border border-[#e8ecee] bg-white"
+          >
+            <table class="w-full border-collapse whitespace-nowrap text-left">
+              <thead>
+                <tr>
+                  <th class="border-b border-[#e8ecee] p-3">Date</th>
+
+                  <th class="border-b border-[#e8ecee] p-3">
+                    <button class="plain" id="sort">
+                      <b>Description ↕</b>
+                    </button>
+                  </th>
+
+                  <th class="border-b border-[#e8ecee] p-3">Category</th>
+                  <th class="border-b border-[#e8ecee] p-3">Type</th>
+                  <th class="border-b border-[#e8ecee] p-3">Amount</th>
+                  <th class="border-b border-[#e8ecee] p-3">Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
     <script src="../script.js"></script>
   </body>
 </html>
