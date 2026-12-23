@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions</title>
+<style>
+:root{--green:#0b6b45;--accent:#12995f;--red:#d93a30;--bg:#f6f8f9;--line:#e8ecee;--muted:#6b7680}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;font-size:14px;color:#16202a;background:var(--bg)}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+
+/* القائمة الجانبية */
+aside{background:var(--green);color:#fff;padding:20px 10px;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:22px;font-weight:800;margin:0 8px 20px}
+aside a{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:8px;color:#fff;text-decoration:none}
+aside a.active{background:var(--accent)}
+aside a:last-child{margin-top:auto}
+svg{width:18px;height:18px}
+
+/* المحتوى */
+main{padding:14px 24px;min-width:0}
+header{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;padding:9px 12px;border-radius:8px}
+.search input{border:0;outline:0;width:100%}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.user{display:flex;align-items:center;gap:8px}
+.title{display:flex;justify-content:space-between;align-items:center}
+.title p{color:var(--muted);margin-top:4px}
+button{font:inherit;cursor:pointer;border:0}
+.add{display:flex;gap:6px;align-items:center;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{background:#fff;padding:7px 18px;border-radius:20px;font-weight:600}
+.tabs button.on{background:var(--green);color:#fff}
+
+/* الجدول */
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border:0}
+.cat{display:flex;align-items:center;gap:10px}
+.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.dot svg{width:13px;height:13px}
+.in{color:var(--accent);font-weight:600}
+.out{color:var(--red)}
+.icon{background:none;margin-right:10px}
+
+@media(max-width:700px){.app{grid-template-columns:60px 1fr}aside span,.user span{display:none}.logo{font-size:12px}}
+[hidden]{display:none!important}
+dialog{margin:auto;border:0;border-radius:12px;padding:20px;width:min(340px,92vw)}
+dialog::backdrop{background:#0006}
+dialog form{display:grid;gap:10px}
+dialog input,dialog select{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;width:100%}
+.ghost{background:var(--line);padding:10px 16px;border-radius:8px}
+.row{display:flex;gap:8px;justify-content:flex-end}
+.menu{position:absolute;right:24px;top:56px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;z-index:5}
+.plain{background:none}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
+</style>
+</head>
+<body>
+<dialog id="form"><form method="dialog">
+  <h3 id="formTitle"></h3>
+  <input name="date" type="date" required>
+  <input name="desc" placeholder="Description" required>
+  <input name="cat" placeholder="Category" required>
+  <select name="type"><option>Income</option><option>Expense</option></select>
+  <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+  <div class="row"><button type="button" class="ghost" data-close>Cancel</button><button class="add">Save</button></div>
+</form></dialog>
+<dialog id="ask"><p>Delete this transaction?</p><br>
+  <div class="row"><button class="ghost" data-close>Cancel</button><button class="add" id="yes">Delete</button></div>
+</dialog>
+<div class="app">
+  <aside>
+    <div class="logo">money@</div>
+    <a href="#"><i data-lucide="home"></i><span>Dashboard</span></a>
+    <a href="#" class="active"><i data-lucide="arrow-left-right"></i><span>Transactions</span></a>
+    <a href="#"><i data-lucide="wallet"></i><span>Budgets</span></a>
+    <a href="#"><i data-lucide="bar-chart-3"></i><span>Reports</span></a>
+    <a href="#"><i data-lucide="settings"></i><span>Settings</span></a>
+    <a href="#"><i data-lucide="log-out"></i><span>Log Out</span></a>
+  </aside>
+
+  <main>
+    <header>
+      <label class="search"><i data-lucide="search"></i><input id="q" placeholder="Search..."></label>
+      <button class="plain" id="bell" aria-label="Notifications"><i data-lucide="bell"></i></button>
+      <button class="user plain" id="user"><div class="avatar">A</div><span>Amr Ahmed ▾</span></button>
+      <div class="menu" id="menu" hidden></div>
+    </header>
+
+    <section id="page" hidden></section>
+    <div id="tx">
+    <div class="title">
+      <div><h1>Transactions</h1><p>Manage your income and expenses</p></div>
+      <button class="add"><i data-lucide="plus"></i>Add Transaction</button>
+    </div>
+
+    <div class="tabs">
+      <button class="on" data-filter="all">All</button>
+      <button data-filter="Income">Income</button>
+      <button data-filter="Expense">Expense</button>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>Date</th><th><button class="plain" id="sort"><b>Description ↕</b></button></th><th>Category</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = n => '$' + n.toLocaleString('en-US');
+const seed = [
+  {id:1,date:'2025-06-14',desc:'Salary',cat:'Income',type:'Income',amount:2500},
+  {id:2,date:'2025-06-12',desc:'Grocery Shopping',cat:'Food',type:'Expense',amount:120},
+  {id:3,date:'2025-06-10',desc:'Uber Ride',cat:'Transport',type:'Expense',amount:45},
+  {id:4,date:'2025-06-08',desc:'Freelance Project',cat:'Work',type:'Income',amount:800}
+];
+const looks = {Income:['briefcase','#12995f'],Food:['utensils','#d93a30'],Transport:['car','#e8701a'],Work:['laptop','#12995f']};
+let data = seed.slice(), filter = 'all', asc = null, editId = null, delId = null;
+try { data = JSON.parse(localStorage.getItem('tx')) || data; } catch {}
+const save = () => { try { localStorage.setItem('tx', JSON.stringify(data)); } catch {} };
+const icons = () => window.lucide && lucide.createIcons();
+
+function render(){
+  const q = $('#q').value.toLowerCase();
+  const list = data.filter(r => (filter === 'all' || r.type === filter) && (r.desc + ' ' + r.cat).toLowerCase().includes(q));
+  list.sort((a,b) => asc === null ? b.date.localeCompare(a.date) : (asc ? 1 : -1) * a.desc.localeCompare(b.desc));
+  $('#rows').innerHTML = list.map(r => {
+    const inc = r.type === 'Income', cls = inc ? 'in' : 'out';
+    const [icon,color] = looks[r.cat] || ['tag','#6b7680'];
+    const date = new Date(r.date + 'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    return `<tr><td>${date}</td><td>${esc(r.desc)}</td>
+      <td><div class="cat"><span class="dot" style="background:${color}22;color:${color}"><i data-lucide="${icon}"></i></span>${esc(r.cat)}</div></td>
+      <td class="${cls}">${r.type}</td><td class="${cls}">${inc ? '↑ +' : '↓ -'}${money(r.amount)}</td>
+      <td><button class="icon" data-edit="${r.id}" aria-label="Edit"><i data-lucide="pencil"></i></button><button class="icon out" data-del="${r.id}" aria-label="Delete"><i data-lucide="trash-2"></i></button></td></tr>`;
+  }).join('') || '<tr><td colspan="6">No transactions found</td></tr>';
+  icons();
+}
+
+function openForm(r){
+  const f = $('#form form');
+  f.reset();
+  editId = r ? r.id : null;
+  $('#formTitle').textContent = r ? 'Edit Transaction' : 'Add Transaction';
+  if (r) ['date','desc','cat','type','amount'].forEach(k => f.elements[k].value = r[k]);
+  $('#form').showModal();
+}
+
+$('#form form').onsubmit = e => {
+  const v = Object.fromEntries(new FormData(e.target));
+  v.amount = Number(v.amount);
+  v.id = editId || Date.now();
+  data = editId ? data.map(r => r.id === editId ? v : r) : [...data, v];
+  save(); render();
+};
+
+$('.title .add').onclick = () => openForm();
+$('#rows').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.edit) openForm(data.find(r => r.id == b.dataset.edit));
+  else { delId = Number(b.dataset.del); $('#ask').showModal(); }
+};
+$('#yes').onclick = () => { data = data.filter(r => r.id !== delId); save(); render(); $('#ask').close(); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('#q').oninput = () => { show('Transactions'); render(); };
+$('#sort').onclick = () => { asc = !asc; render(); };
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  $('.tabs .on').classList.remove('on'); b.classList.add('on');
+  filter = b.dataset.filter; render();
+});
+
+function toggle(html){
+  const m = $('#menu');
+  m.hidden = !m.hidden && m.innerHTML === html;
+  m.innerHTML = html;
+}
+$('#bell').onclick = () => toggle('No new notifications');
+$('#user').onclick = () => toggle('Signed in as Amr Ahmed');
+
+function show(name){
+  document.querySelectorAll('aside a').forEach(a => a.classList.toggle('active', a.textContent.trim() === name));
+  $('#tx').hidden = name !== 'Transactions';
+  $('#page').hidden = name === 'Transactions';
+  if (name === 'Transactions') return;
+  const sum = t => data.filter(r => r.type === t).reduce((n,r) => n + r.amount, 0);
+  const boxes = list => list.map(x => `<div class="box">${x}</div>`).join('');
+  const cats = {};
+  data.filter(r => r.type === 'Expense').forEach(r => cats[r.cat] = (cats[r.cat] || 0) + r.amount);
+  const pages = {
+    Dashboard: () => boxes(['Income: ' + money(sum('Income')), 'Expense: ' + money(sum('Expense')), 'Balance: ' + money(sum('Income') - sum('Expense'))]),
+    Budgets: () => boxes(['Spent ' + money(sum('Expense')) + ' of ' + money(sum('Income')) + ' income<br><progress value="' + sum('Expense') + '" max="' + (sum('Income') || 1) + '"></progress>']),
+    Reports: () => boxes(Object.entries(cats).map(([c,n]) => esc(c) + ': ' + money(n))),
+    Settings: () => boxes(['<button class="ghost" id="reset">Reset data</button>']),
+    'Log Out': () => boxes(['You are logged out.<br><br><button class="add" id="login">Log in</button>'])
+  };
+  $('#page').innerHTML = '<h1>' + name + '</h1>' + pages[name]();
+}
+document.querySelectorAll('aside a').forEach(a => a.onclick = e => { e.preventDefault(); show(a.textContent.trim()); });
+$('#page').onclick = e => {
+  if (e.target.id === 'reset') { data = seed.slice(); save(); render(); show('Dashboard'); }
+  if (e.target.id === 'login') show('Transactions');
+};
+
+render();
+</script>
+</body>
+</html>
+=======
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Money@ | Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-50 text-slate-800">
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside
+        class="w-52 bg-emerald-800 text-white flex flex-col px-4 py-6 shrink-0"
+      >
+        <h2 class="text-2xl font-extrabold mb-10 px-2">money@</h2>
+
+        <nav class="flex flex-col gap-2">
+          <a
+            href="dashboard.html"
+            class="flex items-center gap-3 px-3 py-3 rounded-lg bg-emerald-500 text-white text-sm font-semibold"
+          >
+            <span>⌂</span>
+            Dashboard
+          </a>
+
+          <a
+            href="categories.html"
+            class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-emerald-700 text-emerald-50 text-sm transition"
+          >
+            <span>▤</span>
+            Transactions
+          </a>
+
+          <a
+            href="budget.html"
+            class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-emerald-700 text-emerald-50 text-sm transition"
+          >
+            <span>▣</span>
+            Budgets
+          </a>
+        </nav>
+
+        <a
+          href="login.html"
+          class="mt-auto flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-emerald-700 text-sm"
+        >
+          <span>⇥</span>
+          Log Out
+        </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 p-5 md:p-8">
+        <!-- Navbar -->
+        <header class="flex justify-between items-center mb-8 gap-4">
+          <div
+            class="flex items-center bg-white rounded-lg px-4 py-2.5 w-64 shadow-sm"
+          >
+            <span class="text-slate-400 mr-2">⌕</span>
+
+            <input
+              type="text"
+              placeholder="Search..."
+              class="outline-none border-none w-full text-sm bg-transparent"
+            />
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button class="text-xl text-slate-600">♧</button>
+
+            <div
+              class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-sm"
+            >
+              A
+            </div>
+
+            <span class="text-sm font-medium hidden sm:block"> Money@ </span>
+
+            <span class="text-slate-500">⌄</span>
+          </div>
+        </header>
+
+        <!-- Page Heading -->
+        <section class="mb-7">
+          <h1 class="text-2xl font-extrabold text-slate-900">Dashboard</h1>
+
+          <p class="text-sm text-slate-500 mt-1">
+            Here's your financial overview for this month.
+          </p>
+        </section>
+
+        <!-- Summary Cards -->
+        <section
+          class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6"
+        >
+          <!-- Income -->
+          <div class="bg-emerald-50 rounded-xl p-5 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <p class="text-sm font-semibold text-emerald-700">Total Income</p>
+
+              <div
+                class="bg-emerald-500 text-white w-7 h-7 rounded-full flex items-center justify-center"
+              >
+                ↗
+              </div>
+            </div>
+
+            <h2 class="text-2xl font-extrabold text-slate-900">$5,200</h2>
+
+            <p class="text-xs text-emerald-600 font-semibold mt-2">↑ +12%</p>
+          </div>
+
+          <!-- Expenses -->
+          <div class="bg-rose-50 rounded-xl p-5 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <p class="text-sm font-semibold text-rose-700">Total Expenses</p>
+
+              <div
+                class="bg-rose-500 text-white w-7 h-7 rounded-full flex items-center justify-center"
+              >
+                ↘
+              </div>
+            </div>
+
+            <h2 class="text-2xl font-extrabold text-slate-900">$2,150</h2>
+
+            <p class="text-xs text-rose-600 font-semibold mt-2">↑ +8%</p>
+          </div>
+
+          <!-- Balance -->
+          <div class="bg-teal-50 rounded-xl p-5 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <p class="text-sm font-semibold text-teal-700">Current Balance</p>
+
+              <div
+                class="bg-teal-500 text-white w-7 h-7 rounded-full flex items-center justify-center"
+              >
+                ◈
+              </div>
+            </div>
+
+            <h2 class="text-2xl font-extrabold text-slate-900">$3,050</h2>
+
+            <p class="text-xs text-slate-500 mt-2">Available balance</p>
+          </div>
+
+          <!-- Budget -->
+          <div
+            class="bg-white rounded-xl p-5 shadow-sm border border-slate-100"
+          >
+            <div class="flex justify-between items-center mb-4">
+              <p class="text-sm font-semibold text-slate-700">Monthly Budget</p>
+
+              <span class="text-sm font-bold text-slate-800"> 68% </span>
+            </div>
+
+            <div class="w-full bg-slate-200 rounded-full h-2 mb-3">
+              <div
+                class="bg-emerald-600 h-2 rounded-full"
+                style="width: 68%"
+              ></div>
+            </div>
+
+            <p class="text-xs text-slate-500">$680 left</p>
+          </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="grid grid-cols-1 xl:grid-cols-5 gap-5 mb-6">
+          <!-- Spending Overview -->
+          <div class="xl:col-span-3 bg-white rounded-xl p-5 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="font-bold text-slate-800">Your Spending Overview</h3>
+
+              <select
+                class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs outline-none"
+              >
+                <option>This Month</option>
+                <option>Last Month</option>
+                <option>This Year</option>
+              </select>
+            </div>
+
+            <!-- Bar Chart -->
+            <div
+              class="h-52 flex items-end justify-around gap-4 border-b border-slate-100 relative"
+            >
+              <div
+                class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-7"
+              >
+                <div class="border-t border-dashed border-slate-100"></div>
+                <div class="border-t border-dashed border-slate-100"></div>
+                <div class="border-t border-dashed border-slate-100"></div>
+                <div class="border-t border-dashed border-slate-100"></div>
+              </div>
+
+              <div
+                class="h-full flex flex-col justify-end items-center gap-2 z-10"
+              >
+                <div
+                  class="w-7 sm:w-9 bg-emerald-300 rounded-t-sm"
+                  style="height: 30%"
+                ></div>
+                <span class="text-xs text-slate-400">Jan</span>
+              </div>
+
+              <div
+                class="h-full flex flex-col justify-end items-center gap-2 z-10"
+              >
+                <div
+                  class="w-7 sm:w-9 bg-emerald-600 rounded-t-sm"
+                  style="height: 48%"
+                ></div>
+                <span class="text-xs text-slate-400">Feb</span>
+              </div>
+
+              <div
+                class="h-full flex flex-col justify-end items-center gap-2 z-10"
+              >
+                <div
+                  class="w-7 sm:w-9 bg-emerald-400 rounded-t-sm"
+                  style="height: 75%"
+                ></div>
+                <span class="text-xs text-slate-400">Mar</span>
+              </div>
+
+              <div
+                class="h-full flex flex-col justify-end items-center gap-2 z-10"
+              >
+                <div
+                  class="w-7 sm:w-9 bg-emerald-300 rounded-t-sm"
+                  style="height: 55%"
+                ></div>
+                <span class="text-xs text-slate-400">Apr</span>
+              </div>
+
+              <div
+                class="h-full flex flex-col justify-end items-center gap-2 z-10"
+              >
+                <div
+                  class="w-7 sm:w-9 bg-emerald-600 rounded-t-sm"
+                  style="height: 90%"
+                ></div>
+                <span class="text-xs text-slate-400">May</span>
+              </div>
+
+              <div
+                class="h-full flex flex-col justify-end items-center gap-2 z-10"
+              >
+                <div
+                  class="w-7 sm:w-9 bg-emerald-400 rounded-t-sm"
+                  style="height: 65%"
+                ></div>
+                <span class="text-xs text-slate-400">Jun</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Categories -->
+          <div class="xl:col-span-2 bg-white rounded-xl p-5 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-6">Top Categories</h3>
+
+            <div
+              class="flex flex-col sm:flex-row xl:flex-col 2xl:flex-row items-center justify-center gap-6"
+            >
+              <!-- Donut -->
+              <div
+                class="w-36 h-36 rounded-full shrink-0 relative flex items-center justify-center"
+                style="
+                  background: conic-gradient(
+                    #f4a261 0% 32%,
+                    #e76f51 32% 60%,
+                    #4a90e2 60% 80%,
+                    #91c9ad 80% 100%
+                  );
+                "
+              >
+                <div class="absolute w-20 h-20 bg-white rounded-full"></div>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex flex-col gap-4 w-full">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
+                  <span>Food</span>
+                  <strong class="ml-auto">32%</strong>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span>
+                  <span>Shopping</span>
+                  <strong class="ml-auto">28%</strong>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                  <span>Transport</span>
+                  <strong class="ml-auto">20%</strong>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+                  <span>Others</span>
+                  <strong class="ml-auto">20%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="bg-white rounded-xl p-5 shadow-sm">
+          <div class="flex justify-between items-center mb-5">
+            <h3 class="font-bold text-slate-800">Recent Transactions</h3>
+
+            <a
+              href="transactions.html"
+              class="text-sm text-emerald-700 font-semibold hover:underline"
+            >
+              View All
+            </a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="table w-full">
+              <thead>
+                <tr class="text-slate-400 text-xs">
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td class="font-semibold">Salary</td>
+                  <td>Income</td>
+                  <td>Dec 18, 2026</td>
+                  <td class="text-emerald-600 font-bold">+$3,000</td>
+                </tr>
+
+                <tr>
+                  <td class="font-semibold">Shopping</td>
+                  <td>Shopping</td>
+                  <td>Dec 17, 2026</td>
+                  <td class="text-rose-500 font-bold">-$250</td>
+                </tr>
+
+                <tr>
+                  <td class="font-semibold">Electricity Bill</td>
+                  <td>Bills</td>
+                  <td>Dec 15, 2026</td>
+                  <td class="text-rose-500 font-bold">-$100</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+>>>>>>> eb0b202dfc7c0be27d528b931ddfb7b18a916ad1
