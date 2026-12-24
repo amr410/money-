@@ -4,7 +4,6 @@ const rememberMe = document.querySelector("#rememberMe");
 const error = document.querySelector("#message");
 const loginForm = document.querySelector("#loginForm");
 const loginBtn = document.querySelector("#loginBtn");
-const href = document.querySelector("a");
 
 const allUsers = JSON.parse(localStorage.getItem("users")) || [];
 
@@ -52,6 +51,15 @@ loginForm.addEventListener("submit", (e) => {
   const isPasswordCorrect = checkPassword(savedUser);
 
   if (!isPasswordCorrect) return;
+
+  // Save current logged-in user
+  const currentUser = {
+    id: savedUser.id,
+    name: savedUser.name,
+    email: savedUser.email,
+  };
+
+  localStorage.setItem("currentUser", JSON.stringify(currentUser));
 
   alert("Login successful!");
 

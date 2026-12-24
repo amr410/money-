@@ -7,7 +7,6 @@
     <title>Money@ | Dashboard</title>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,71 +28,99 @@
     <div class="flex min-h-screen">
       <!-- Sidebar -->
       <aside
-        class="w-52 bg-emerald-800 text-white flex flex-col px-4 py-6 shrink-0"
+        class="flex flex-col gap-4 md:gap-8 md:w-56 shrink-0 p-4 text-white bg-linear-to-b from-emerald-800 to-emerald-900"
       >
-        <h2 class="text-2xl font-extrabold mb-10 px-2">money@</h2>
+        <a href="../index.html" class="text-2xl font-extrabold px-2">
+          money@
+        </a>
 
-        <nav class="flex flex-col gap-2">
+        <nav
+          class="flex flex-wrap md:flex-col gap-1 md:flex-1 text-sm font-medium"
+        >
           <a
             href="dashboard.html"
-            class="flex items-center gap-3 px-3 py-3 rounded-lg bg-emerald-500 text-white text-sm font-semibold"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
           >
-            <span>⌂</span>
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 11l9-8 9 8v10H3z" />
+            </svg>
             Dashboard
           </a>
 
           <a
             href="categories.html"
-            class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-emerald-700 text-emerald-50 text-sm transition"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
           >
-            <span>▤</span>
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 7h16l-4-4M20 17H4l4 4" />
+            </svg>
             Transactions
           </a>
 
           <a
             href="budget.html"
-            class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-emerald-700 text-emerald-50 text-sm transition"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
           >
-            <span>▣</span>
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 6h18v14H3zM3 10h18M15 15h3" />
+            </svg>
             Budgets
           </a>
-        </nav>
 
-        <a
-          href="login.html"
-          class="mt-auto flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-emerald-700 text-sm"
-        >
-          <span>⇥</span>
-          Log Out
-        </a>
+          <a
+            id="logoutLink"
+            href="auth/login.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10 md:mt-auto"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9" />
+            </svg>
+            Log Out
+          </a>
+        </nav>
       </aside>
 
       <!-- Main Content -->
-      <main class="flex-1 min-w-0 p-5 md:p-8">
+      <main class="flex-1 min-w-0 p-3 sm:p-5 md:p-8">
         <!-- Navbar -->
-        <header class="flex justify-between items-center mb-8 gap-4">
-          <div
-            class="flex items-center bg-white rounded-lg px-4 py-2.5 w-64 shadow-sm"
-          >
-            <span class="text-slate-400 mr-2">⌕</span>
-
-            <input
-              type="text"
-              placeholder="Search..."
-              class="outline-none border-none w-full text-sm bg-transparent"
-            />
-          </div>
-
-          <div class="flex items-center gap-3">
-            <button class="text-xl text-slate-600">♧</button>
+        <header class="flex flex-wrap justify-end items-center mb-8 gap-4">
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" class="text-xl text-slate-600">♧</button>
 
             <div
+              id="userInitial"
               class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-sm"
             >
               A
             </div>
 
-            <span class="text-sm font-medium hidden sm:block"> Money@ </span>
+            <span id="userName" class="text-sm font-medium hidden sm:block">
+              User
+            </span>
 
             <span class="text-slate-500">⌄</span>
           </div>
@@ -124,9 +151,13 @@
               </div>
             </div>
 
-            <h2 class="text-2xl font-extrabold text-slate-900">$5,200</h2>
+            <h2 id="totalIncome" class="text-2xl font-extrabold text-slate-900">
+              $0
+            </h2>
 
-            <p class="text-xs text-emerald-600 font-semibold mt-2">↑ +12%</p>
+            <p class="text-xs text-emerald-600 font-semibold mt-2">
+              This month
+            </p>
           </div>
 
           <!-- Expenses -->
@@ -141,9 +172,14 @@
               </div>
             </div>
 
-            <h2 class="text-2xl font-extrabold text-slate-900">$2,150</h2>
+            <h2
+              id="totalExpenses"
+              class="text-2xl font-extrabold text-slate-900"
+            >
+              $0
+            </h2>
 
-            <p class="text-xs text-rose-600 font-semibold mt-2">↑ +8%</p>
+            <p class="text-xs text-rose-600 font-semibold mt-2">This month</p>
           </div>
 
           <!-- Balance -->
@@ -158,7 +194,12 @@
               </div>
             </div>
 
-            <h2 class="text-2xl font-extrabold text-slate-900">$3,050</h2>
+            <h2
+              id="currentBalance"
+              class="text-2xl font-extrabold text-slate-900"
+            >
+              $0
+            </h2>
 
             <p class="text-xs text-slate-500 mt-2">Available balance</p>
           </div>
@@ -170,170 +211,63 @@
             <div class="flex justify-between items-center mb-4">
               <p class="text-sm font-semibold text-slate-700">Monthly Budget</p>
 
-              <span class="text-sm font-bold text-slate-800"> 68% </span>
+              <span
+                id="dashboardBudgetPercent"
+                class="text-sm font-bold text-slate-800"
+              >
+                0%
+              </span>
             </div>
 
             <div class="w-full bg-slate-200 rounded-full h-2 mb-3">
               <div
+                id="dashboardBudgetProgress"
                 class="bg-emerald-600 h-2 rounded-full"
-                style="width: 68%"
+                style="width: 0%"
               ></div>
             </div>
 
-            <p class="text-xs text-slate-500">$680 left</p>
+            <p id="dashboardBudgetLeft" class="text-xs text-slate-500">
+              $0 left
+            </p>
           </div>
         </section>
 
         <!-- Charts Section -->
         <section class="grid grid-cols-1 xl:grid-cols-5 gap-5 mb-6">
-          <!-- Spending Overview -->
-          <div class="xl:col-span-3 bg-white rounded-xl p-5 shadow-sm">
-            <div class="flex justify-between items-center mb-6">
-              <h3 class="font-bold text-slate-800">Your Spending Overview</h3>
-
-              <select
-                class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs outline-none"
-              >
-                <option>This Month</option>
-                <option>Last Month</option>
-                <option>This Year</option>
-              </select>
-            </div>
-
-            <!-- Bar Chart -->
-            <div
-              class="h-52 flex items-end justify-around gap-4 border-b border-slate-100 relative"
-            >
-              <div
-                class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-7"
-              >
-                <div class="border-t border-dashed border-slate-100"></div>
-                <div class="border-t border-dashed border-slate-100"></div>
-                <div class="border-t border-dashed border-slate-100"></div>
-                <div class="border-t border-dashed border-slate-100"></div>
-              </div>
-
-              <div
-                class="h-full flex flex-col justify-end items-center gap-2 z-10"
-              >
-                <div
-                  class="w-7 sm:w-9 bg-emerald-300 rounded-t-sm"
-                  style="height: 30%"
-                ></div>
-                <span class="text-xs text-slate-400">Jan</span>
-              </div>
-
-              <div
-                class="h-full flex flex-col justify-end items-center gap-2 z-10"
-              >
-                <div
-                  class="w-7 sm:w-9 bg-emerald-600 rounded-t-sm"
-                  style="height: 48%"
-                ></div>
-                <span class="text-xs text-slate-400">Feb</span>
-              </div>
-
-              <div
-                class="h-full flex flex-col justify-end items-center gap-2 z-10"
-              >
-                <div
-                  class="w-7 sm:w-9 bg-emerald-400 rounded-t-sm"
-                  style="height: 75%"
-                ></div>
-                <span class="text-xs text-slate-400">Mar</span>
-              </div>
-
-              <div
-                class="h-full flex flex-col justify-end items-center gap-2 z-10"
-              >
-                <div
-                  class="w-7 sm:w-9 bg-emerald-300 rounded-t-sm"
-                  style="height: 55%"
-                ></div>
-                <span class="text-xs text-slate-400">Apr</span>
-              </div>
-
-              <div
-                class="h-full flex flex-col justify-end items-center gap-2 z-10"
-              >
-                <div
-                  class="w-7 sm:w-9 bg-emerald-600 rounded-t-sm"
-                  style="height: 90%"
-                ></div>
-                <span class="text-xs text-slate-400">May</span>
-              </div>
-
-              <div
-                class="h-full flex flex-col justify-end items-center gap-2 z-10"
-              >
-                <div
-                  class="w-7 sm:w-9 bg-emerald-400 rounded-t-sm"
-                  style="height: 65%"
-                ></div>
-                <span class="text-xs text-slate-400">Jun</span>
-              </div>
-            </div>
-          </div>
-
           <!-- Top Categories -->
-          <div class="xl:col-span-2 bg-white rounded-xl p-5 shadow-sm">
+          <div class="xl:col-span-6 bg-white rounded-xl p-5 shadow-sm">
             <h3 class="font-bold text-slate-800 mb-6">Top Categories</h3>
 
             <div
-              class="flex flex-col sm:flex-row xl:flex-col 2xl:flex-row items-center justify-center gap-6"
+              class="flex flex-col sm:flex-row xl:flex-col 2xl:flex-row items-start justify-start gap-6"
             >
               <!-- Donut -->
               <div
+                id="topCategoriesChart"
                 class="w-36 h-36 rounded-full shrink-0 relative flex items-center justify-center"
-                style="
-                  background: conic-gradient(
-                    #f4a261 0% 32%,
-                    #e76f51 32% 60%,
-                    #4a90e2 60% 80%,
-                    #91c9ad 80% 100%
-                  );
-                "
+                style="background: #e5e7eb"
               >
                 <div class="absolute w-20 h-20 bg-white rounded-full"></div>
               </div>
 
               <!-- Legend -->
-              <div class="flex flex-col gap-4 w-full">
-                <div class="flex items-center gap-2 text-xs">
-                  <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
-                  <span>Food</span>
-                  <strong class="ml-auto">32%</strong>
-                </div>
-
-                <div class="flex items-center gap-2 text-xs">
-                  <span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span>
-                  <span>Shopping</span>
-                  <strong class="ml-auto">28%</strong>
-                </div>
-
-                <div class="flex items-center gap-2 text-xs">
-                  <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-                  <span>Transport</span>
-                  <strong class="ml-auto">20%</strong>
-                </div>
-
-                <div class="flex items-center gap-2 text-xs">
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
-                  <span>Others</span>
-                  <strong class="ml-auto">20%</strong>
-                </div>
+              <div id="topCategoriesLegend" class="flex flex-col gap-4 w-full">
+                <p class="text-sm text-slate-400">
+                  No expenses this month yet.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
         <!-- Recent Transactions -->
-        <section class="bg-white rounded-xl p-5 shadow-sm">
-          <div class="flex justify-between items-center mb-5">
+        <section class="bg-white rounded-xl p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap justify-between items-center mb-5 gap-3">
             <h3 class="font-bold text-slate-800">Recent Transactions</h3>
 
             <a
-              href="transactions.html"
+              href="categories.html"
               class="text-sm text-emerald-700 font-semibold hover:underline"
             >
               View All
@@ -351,26 +285,11 @@
                 </tr>
               </thead>
 
-              <tbody>
+              <tbody id="recentTransactions">
                 <tr>
-                  <td class="font-semibold">Salary</td>
-                  <td>Income</td>
-                  <td>Dec 18, 2026</td>
-                  <td class="text-emerald-600 font-bold">+$3,000</td>
-                </tr>
-
-                <tr>
-                  <td class="font-semibold">Shopping</td>
-                  <td>Shopping</td>
-                  <td>Dec 17, 2026</td>
-                  <td class="text-rose-500 font-bold">-$250</td>
-                </tr>
-
-                <tr>
-                  <td class="font-semibold">Electricity Bill</td>
-                  <td>Bills</td>
-                  <td>Dec 15, 2026</td>
-                  <td class="text-rose-500 font-bold">-$100</td>
+                  <td colspan="4" class="py-6 text-center text-slate-400">
+                    No transactions yet.
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -378,5 +297,8 @@
         </section>
       </main>
     </div>
+
+    <!-- Shared JavaScript -->
+    <script src="../script.js"></script>
   </body>
 </html>

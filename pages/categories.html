@@ -3,8 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Transactions</title>
+
+    <title>Categories & Transactions | Money@</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- DaisyUI -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <!-- Tailwind -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="../style.css" />
   </head>
 
   <body class="bg-[#f6f8f9] text-[#16202a] text-sm font-sans">
@@ -22,12 +42,14 @@
           required
           class="w-full rounded-lg border border-[#e8ecee] p-2.5 outline-none focus:border-[#12995f]"
         />
+
         <input
           name="desc"
           placeholder="Description"
           required
           class="w-full rounded-lg border border-[#e8ecee] p-2.5 outline-none focus:border-[#12995f]"
         />
+
         <input
           name="cat"
           placeholder="Category"
@@ -61,6 +83,7 @@
           >
             Cancel
           </button>
+
           <button
             class="add rounded-lg bg-[#12995f] px-4 py-2.5 font-semibold text-white"
           >
@@ -76,11 +99,14 @@
       class="m-auto w-[min(340px,92vw)] rounded-xl border-0 p-5 backdrop:bg-black/40"
     >
       <p>Delete this transaction?</p>
+
       <br />
+
       <div class="flex justify-end gap-2">
         <button class="ghost rounded-lg bg-[#e8ecee] px-4 py-2.5" data-close>
           Cancel
         </button>
+
         <button
           class="add rounded-lg bg-[#12995f] px-4 py-2.5 font-semibold text-white"
           id="yes"
@@ -95,72 +121,92 @@
     >
       <!-- Sidebar -->
       <aside
-        class="flex flex-col gap-1.5 bg-[#0b6b45] p-5 text-white max-[700px]:px-2.5"
+        class="flex flex-col gap-4 md:gap-8 md:w-56 shrink-0 p-4 text-white bg-linear-to-b from-emerald-800 to-emerald-900"
       >
-        <div class="mb-5 mx-2 text-[22px] font-extrabold max-[700px]:text-xs">
+        <a href="../index.html" class="text-2xl font-extrabold px-2">
           money@
-        </div>
-
-        <a
-          href="dashboard.html"
-          class="flex items-center gap-2.5 rounded-lg px-3 py-3 hover:bg-[#12995f] max-[700px]:justify-center"
-        >
-          <i data-lucide="home"></i>
-          <span class="max-[700px]:hidden">Dashboard</span>
         </a>
 
-        <a
-          href="#"
-          class="active flex items-center gap-2.5 rounded-lg bg-[#12995f] px-3 py-3 max-[700px]:justify-center"
+        <nav
+          class="flex flex-wrap md:flex-col gap-1 md:flex-1 text-sm font-medium"
         >
-          <i data-lucide="arrow-left-right"></i>
-          <span class="max-[700px]:hidden">Transactions</span>
-        </a>
+          <a
+            href="dashboard.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 11l9-8 9 8v10H3z" />
+            </svg>
+            Dashboard
+          </a>
 
-        <a
-          href="budget.html"
-          class="flex items-center gap-2.5 rounded-lg px-3 py-3 hover:bg-[#12995f] max-[700px]:justify-center"
-        >
-          <i data-lucide="wallet"></i>
-          <span class="max-[700px]:hidden">Budget</span>
-        </a>
+          <a
+            href="categories.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 7h16l-4-4M20 17H4l4 4" />
+            </svg>
+            Transactions
+          </a>
 
-        <a
-          href="#"
-          class="mt-auto flex items-center gap-2.5 rounded-lg px-3 py-3 hover:bg-[#12995f] max-[700px]:justify-center"
-        >
-          <i data-lucide="log-out"></i>
-          <span class="max-[700px]:hidden">Log Out</span>
-        </a>
+          <a
+            href="budget.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 6h18v14H3zM3 10h18M15 15h3" />
+            </svg>
+            Budgets
+          </a>
+
+          <a
+            id="logoutLink"
+            href="auth/login.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10 md:mt-auto"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9" />
+            </svg>
+            Log Out
+          </a>
+        </nav>
       </aside>
 
       <!-- Main Content -->
-      <main class="min-w-0 px-6 py-3.5 max-[700px]:px-3">
+      <main class="min-w-0 px-6 py-3.5 max-[700px]:px-3 mx-5">
         <!-- Header -->
-        <header class="mb-6 flex items-center gap-4">
-          <label
-            class="flex flex-1 items-center gap-2 rounded-lg bg-white px-3 py-2.5"
-          >
-            <i data-lucide="search"></i>
-            <input
-              id="q"
-              placeholder="Search..."
-              class="w-full border-0 outline-none"
-            />
-          </label>
+        <header class="mb-6 flex items-center justify-end gap-4">
+          <div
+            id="userInitial"
+            class="avatar grid size-[30px] place-items-center rounded-full bg-[#0b6b45] font-bold text-white"
+          ></div>
 
-          <button class="plain" id="bell" aria-label="Notifications">
-            <i data-lucide="bell"></i>
-          </button>
-
-          <button class="user plain flex items-center gap-2">
-            <div
-              class="avatar grid size-[30px] place-items-center rounded-full bg-[#0b6b45] font-bold text-white"
-            >
-              A
-            </div>
-            <span class="max-[700px]:hidden">Amr Ahmed ▾</span>
-          </button>
+          <span id="userName" class="max-[700px]:hidden"> ___ </span>
 
           <div
             class="menu absolute right-6 top-14 z-10 rounded-lg border border-[#e8ecee] bg-white p-3"
@@ -175,7 +221,8 @@
           <!-- Page Title -->
           <div class="title flex items-center justify-between gap-3">
             <div>
-              <h1 class="text-2xl font-bold">Transactions</h1>
+              <h1 class="text-2xl font-bold">Categories & Transactions</h1>
+
               <p class="mt-1 text-[#6b7680]">Manage your income and expenses</p>
             </div>
 
@@ -188,25 +235,38 @@
           </div>
 
           <!-- Filters -->
-          <div class="tabs my-[18px] flex gap-2">
+          <div class="tabs my-[18px] flex flex-wrap gap-2">
             <button
               class="on rounded-full bg-[#0b6b45] px-[18px] py-2 font-semibold text-white"
               data-filter="all"
             >
               All
             </button>
+
             <button
               class="rounded-full bg-white px-[18px] py-2 font-semibold hover:bg-gray-100"
               data-filter="Income"
             >
               Income
             </button>
+
             <button
               class="rounded-full bg-white px-[18px] py-2 font-semibold hover:bg-gray-100"
               data-filter="Expense"
             >
               Expense
             </button>
+          </div>
+
+          <!-- Search Transactions -->
+          <div class="my-4">
+            <input
+              id="q"
+              type="search"
+              placeholder="Search transactions..."
+              aria-label="Search transactions"
+              class="w-full rounded-lg border bg-gray-100 focus:bg-gray-200 px-4 py-3 outline-none border-[#12995f]"
+            />
           </div>
 
           <!-- Transactions Table -->
@@ -225,8 +285,11 @@
                   </th>
 
                   <th class="border-b border-[#e8ecee] p-3">Category</th>
+
                   <th class="border-b border-[#e8ecee] p-3">Type</th>
+
                   <th class="border-b border-[#e8ecee] p-3">Amount</th>
+
                   <th class="border-b border-[#e8ecee] p-3">Actions</th>
                 </tr>
               </thead>
@@ -238,7 +301,10 @@
       </main>
     </div>
 
+    <!-- Lucide Icons -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Shared JavaScript -->
     <script src="../script.js"></script>
   </body>
 </html>

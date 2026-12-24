@@ -37,7 +37,7 @@ const register = () => {
 
   if (emailExists) {
     alert("This email is already registered!");
-    return;
+    return false;
   }
 
   // Create new user
@@ -56,6 +56,11 @@ const register = () => {
   alert("Account created successfully!");
 
   registerForm.reset();
+
+  // Redirect to Login
+  window.location.href = "login.html";
+
+  return true;
 };
 
 // Form Submission
