@@ -233,6 +233,117 @@
           </div>
         </section>
 
+        <!-- Currency Converter -->
+        <section class="bg-white rounded-xl p-5 shadow-sm mb-6">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+            <div>
+              <h3 class="font-bold text-slate-800">Currency Converter</h3>
+              <p class="text-xs text-slate-500 mt-1">
+                Convert between different currencies.
+              </p>
+            </div>
+
+            <span
+              class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full"
+            >
+              Exchange Rates
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Amount and From Currency -->
+            <div>
+              <label
+                for="currencyAmount"
+                class="block text-sm font-semibold text-slate-600 mb-2"
+              >
+                Amount
+              </label>
+
+              <input
+                id="currencyAmount"
+                type="number"
+                min="0"
+                step="any"
+                value="1"
+                placeholder="Enter amount"
+                class="input input-bordered w-full"
+              />
+
+              <label
+                for="fromCurrency"
+                class="block text-sm font-semibold text-slate-600 mt-4 mb-2"
+              >
+                From
+              </label>
+
+              <select id="fromCurrency" class="select select-bordered w-full">
+                <option value="USD" selected>USD - US Dollar</option>
+                <option value="EGP">EGP - Egyptian Pound</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="GBP">GBP - British Pound</option>
+                <option value="SAR">SAR - Saudi Riyal</option>
+                <option value="AED">AED - UAE Dirham</option>
+                <option value="KWD">KWD - Kuwaiti Dinar</option>
+                <option value="CAD">CAD - Canadian Dollar</option>
+              </select>
+            </div>
+
+            <!-- To Currency -->
+            <div>
+              <label
+                for="toCurrency"
+                class="block text-sm font-semibold text-slate-600 mb-2"
+              >
+                Convert To
+              </label>
+
+              <select id="toCurrency" class="select select-bordered w-full">
+                <option value="EGP" selected>EGP - Egyptian Pound</option>
+                <option value="USD">USD - US Dollar</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="GBP">GBP - British Pound</option>
+                <option value="SAR">SAR - Saudi Riyal</option>
+                <option value="AED">AED - UAE Dirham</option>
+                <option value="KWD">KWD - Kuwaiti Dinar</option>
+                <option value="CAD">CAD - Canadian Dollar</option>
+              </select>
+
+              <div class="mt-4">
+                <p class="text-sm font-semibold text-slate-600 mb-2">
+                  Converted Amount
+                </p>
+
+                <div class="bg-emerald-50 rounded-lg p-4">
+                  <h2
+                    id="conversionResult"
+                    class="text-2xl font-extrabold text-emerald-800"
+                  >
+                    --
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exchange Rate Information -->
+          <div class="flex flex-wrap justify-between items-center gap-3 mt-5">
+            <p id="exchangeRateInfo" class="text-xs text-slate-500">
+              Loading exchange rates...
+            </p>
+
+            <button
+              id="refreshRates"
+              type="button"
+              class="text-sm font-semibold text-emerald-700 hover:underline"
+            >
+              Refresh Rates
+            </button>
+          </div>
+
+          <p id="currencyStatus" class="text-xs text-slate-500 mt-2"></p>
+        </section>
+
         <!-- Charts Section -->
         <section class="grid grid-cols-1 xl:grid-cols-5 gap-5 mb-6">
           <!-- Top Categories -->

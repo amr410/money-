@@ -942,6 +942,188 @@ function initDashboardPage() {
   }
 }
 
+// =====================
+// 9. CURRENCY CONVERTER
+// =====================
+
+const EXCHANGE_API_KEY = "cc7f448a9ada9a99cccd1f60";
+
+const EXCHANGE_CACHE_DURATION = 12 * 60 * 60 * 1000;
+
+let exchangeRates = null;
+
+// Fetch exchange rates for the selected base currency
+async function getExchangeRates(baseCurrency, forceRefresh = false) {
+  const cacheKey = `money_exchange_rates_${baseCurrency}`;
+  const cachedData = getStorage(cacheKey);
+
+  // Use cached rates if they are still valid
+  if (
+    !forceRefresh &&
+    cachedData &&
+    Date.now() - cachedData.savedAt < EXCHANGE_CACHE_DURATION
+  ) {
+    return cachedData.data;
+  }
+
+  try {
+    const response = await fetch(
+      `https://v6.exchangerate-api.com/v6/${EXCHANGE_API_KEY}/latest/${baseCurrency}`,
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch exchange rates.");
+    }
+
+    const data = await response.json();
+
+    if (data.result !== "success") {
+      throw new Error(data["error-type"] || "API request failed.");
+    }
+
+    // Save rates in localStorage to reduce API requests
+    saveStorage(cacheKey, {
+      data,
+      savedAt: Date.now(),
+    });
+
+    return data;
+  } catch (error) {
+    console.error("Currency API Error:", error);
+
+    // Use old cached rates if the API is temporarily unavailable
+    if (cachedData?.data?.conversion_rates) {
+      return cachedData.data;
+    }
+
+    throw error;
+  }
+}
+
+// Initialize Currency Converter
+function initCurrencyConverter() {
+  const amountInput = document.querySelector("#currencyAmount");
+  const fromCurrency = document.querySelector("#fromCurrency");
+  const toCurrency = document.querySelector("#toCurrency");
+
+  const resultElement = document.querySelector("#conversionResult");
+  const rateInfo = document.querySelector("#exchangeRateInfo");
+  const statusElement = document.querySelector("#currencyStatus");
+  const refreshButton = document.querySelector("#refreshRates");
+
+  // Stop if this is not the dashboard page
+  if (
+    !amountInput ||
+    !fromCurrency ||
+    !toCurrency ||
+    !resultElement ||
+    !rateInfo ||
+    !statusElement ||
+    !refreshButton
+  ) {
+    return;
+  }
+
+  let currentRates = null;
+
+  // Format converted amount
+  function formatConvertedMoney(amount, currency) {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  }
+
+  // Calculate conversion
+  function convertCurrency() {
+    if (!currentRates) return;
+
+    const amount = Number(amountInput.value);
+
+    const from = fromCurrency.value;
+    const to = toCurrency.value;
+
+    if (
+      amountInput.value.trim() === "" ||
+      !Number.isFinite(amount) ||
+      amount < 0
+    ) {
+      resultElement.textContent = "--";
+      rateInfo.textContent = "Please enter a valid amount.";
+      return;
+    }
+
+    const rate = currentRates.conversion_rates[to];
+
+    if (rate === undefined) {
+      resultElement.textContent = "--";
+      rateInfo.textContent = "Currency is not supported.";
+      return;
+    }
+
+    const convertedAmount = amount * rate;
+
+    resultElement.textContent = formatConvertedMoney(convertedAmount, to);
+
+    rateInfo.textContent = `1 ${from} = ${rate.toLocaleString("en-US")} ${to}`;
+
+    statusElement.textContent = `Last updated: ${currentRates.time_last_update_utc}`;
+  }
+
+  // Load rates from API
+  async function loadRates(forceRefresh = false) {
+    const baseCurrency = fromCurrency.value;
+
+    statusElement.textContent = "Loading exchange rates...";
+    rateInfo.textContent = "Please wait...";
+    resultElement.textContent = "--";
+
+    refreshButton.disabled = true;
+
+    try {
+      currentRates = await getExchangeRates(baseCurrency, forceRefresh);
+
+      convertCurrency();
+
+      statusElement.textContent = `Last updated: ${currentRates.time_last_update_utc}`;
+
+      if (
+        Date.now() -
+          (getStorage(`money_exchange_rates_${baseCurrency}`)?.savedAt || 0) >=
+        EXCHANGE_CACHE_DURATION
+      ) {
+        statusElement.textContent += " (Using cached rates)";
+      }
+    } catch (error) {
+      resultElement.textContent = "--";
+      rateInfo.textContent = "Unable to load exchange rates.";
+      statusElement.textContent = error.message;
+    } finally {
+      refreshButton.disabled = false;
+    }
+  }
+
+  // Update conversion when amount changes
+  amountInput.addEventListener("input", convertCurrency);
+
+  // Load new rates when base currency changes
+  fromCurrency.addEventListener("change", () => {
+    loadRates();
+  });
+
+  // Recalculate when target currency changes
+  toCurrency.addEventListener("change", convertCurrency);
+
+  // Refresh rates manually
+  refreshButton.addEventListener("click", () => {
+    loadRates(true);
+  });
+
+  // Initial load
+  loadRates();
+}
+
 function initActiveSidebar() {
   const currentPage = window.location.pathname.split("/").pop().toLowerCase();
 
@@ -962,9 +1144,9 @@ function initActiveSidebar() {
 // =====================
 // 9. INITIALIZE PAGES
 // =====================
-
 showUser();
 initActiveSidebar();
 initTransactionsPage();
 initBudgetPage();
 initDashboardPage();
+initCurrencyConverter();
