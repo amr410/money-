@@ -25,9 +25,15 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <link rel="stylesheet" href="../style.css" />
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
   </head>
 
-  <body class="bg-[#f6f8f9] text-[#16202a] text-sm font-sans">
+  <body class="bg-[#f6f8f9] text-[#16202a] text-sm">
     <!-- Dialog: Add / Edit Transaction -->
     <dialog
       id="form"
@@ -116,26 +122,27 @@
       </div>
     </dialog>
 
-    <div
-      class="grid min-h-screen grid-cols-[200px_1fr] max-[700px]:grid-cols-[60px_1fr]"
-    >
+    <!-- Main Layout -->
+    <div class="flex min-h-screen flex-col md:flex-row">
       <!-- Sidebar -->
       <aside
-        class="flex flex-col gap-4 md:gap-8 md:w-56 shrink-0 p-4 text-white bg-linear-to-b from-emerald-800 to-emerald-900"
+        class="flex w-full shrink-0 flex-col gap-3 p-3 text-white bg-linear-to-b from-emerald-800 to-emerald-900 sm:p-4 md:sticky md:top-0 md:h-screen md:min-h-screen md:w-56 md:gap-8"
       >
-        <a href="../index.html" class="text-2xl font-extrabold px-2">
+        <!-- Logo -->
+        <a href="../index.html" class="px-2 text-2xl font-extrabold">
           money@
         </a>
 
+        <!-- Navigation -->
         <nav
-          class="flex flex-wrap md:flex-col gap-1 md:flex-1 text-sm font-medium"
+          class="flex flex-row flex-wrap gap-1 text-xs font-medium sm:text-sm md:flex-1 md:flex-col"
         >
           <a
             href="dashboard.html"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+            class="flex items-center gap-2 rounded-lg px-3 py-2.5 hover:bg-white/10 sm:gap-3"
           >
             <svg
-              class="w-4 h-4 shrink-0"
+              class="h-4 w-4 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -148,10 +155,10 @@
 
           <a
             href="categories.html"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+            class="flex items-center gap-2 rounded-lg px-3 py-2.5 hover:bg-white/10 sm:gap-3"
           >
             <svg
-              class="w-4 h-4 shrink-0"
+              class="h-4 w-4 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -164,10 +171,10 @@
 
           <a
             href="budget.html"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+            class="flex items-center gap-2 rounded-lg px-3 py-2.5 hover:bg-white/10 sm:gap-3"
           >
             <svg
-              class="w-4 h-4 shrink-0"
+              class="h-4 w-4 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -177,36 +184,39 @@
             </svg>
             Budgets
           </a>
-
-          <a
-            id="logoutLink"
-            href="auth/login.html"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10 md:mt-auto"
-          >
-            <svg
-              class="w-4 h-4 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9" />
-            </svg>
-            Log Out
-          </a>
         </nav>
+
+        <!-- Logout -->
+        <a
+          id="logoutLink"
+          href="auth/login.html"
+          class="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-medium hover:bg-white/10 sm:gap-3 sm:text-sm md:mt-auto"
+        >
+          <svg
+            class="h-4 w-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9" />
+          </svg>
+          Log Out
+        </a>
       </aside>
 
       <!-- Main Content -->
-      <main class="min-w-0 px-6 py-3.5 max-[700px]:px-3 mx-5">
+      <main
+        class="mx-auto min-w-0 w-full flex-1 px-3 py-4 sm:px-5 sm:py-6 lg:px-8 lg:py-8"
+      >
         <!-- Header -->
         <header class="mb-6 flex items-center justify-end gap-4">
           <div
             id="userInitial"
-            class="avatar grid size-[30px] place-items-center rounded-full bg-[#0b6b45] font-bold text-white"
+            class="avatar grid size-[30px] shrink-0 place-items-center rounded-full bg-[#0b6b45] font-bold text-white"
           ></div>
 
-          <span id="userName" class="max-[700px]:hidden"> ___ </span>
+          <span id="userName" class="hidden sm:block"> ___ </span>
 
           <div
             class="menu absolute right-6 top-14 z-10 rounded-lg border border-[#e8ecee] bg-white p-3"
@@ -217,17 +227,23 @@
 
         <section id="page" hidden></section>
 
-        <div id="tx">
+        <div id="tx" class="min-w-0">
           <!-- Page Title -->
-          <div class="title flex items-center justify-between gap-3">
+          <div
+            class="title flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
+          >
             <div>
-              <h1 class="text-2xl font-bold">Categories & Transactions</h1>
+              <h1 class="text-xl font-bold sm:text-2xl">
+                Categories & Transactions
+              </h1>
 
-              <p class="mt-1 text-[#6b7680]">Manage your income and expenses</p>
+              <p class="mt-1 text-sm text-[#6b7680]">
+                Manage your income and expenses
+              </p>
             </div>
 
             <button
-              class="add flex items-center gap-1.5 rounded-lg bg-[#12995f] px-4 py-2.5 font-semibold text-white hover:bg-[#0b6b45]"
+              class="add flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#12995f] px-4 py-2.5 font-semibold text-white hover:bg-[#0b6b45] sm:w-auto"
             >
               <i data-lucide="plus"></i>
               Add Transaction
@@ -265,7 +281,7 @@
               type="search"
               placeholder="Search transactions..."
               aria-label="Search transactions"
-              class="w-full rounded-lg border bg-gray-100 focus:bg-gray-200 px-4 py-3 outline-none border-[#12995f]"
+              class="w-full rounded-lg border border-[#12995f] bg-gray-100 px-4 py-3 outline-none focus:bg-gray-200"
             />
           </div>
 
@@ -273,7 +289,9 @@
           <div
             class="card overflow-x-auto rounded-xl border border-[#e8ecee] bg-white"
           >
-            <table class="w-full border-collapse whitespace-nowrap text-left">
+            <table
+              class="w-full min-w-[650px] border-collapse whitespace-nowrap text-left"
+            >
               <thead>
                 <tr>
                   <th class="border-b border-[#e8ecee] p-3">Date</th>

@@ -34,24 +34,25 @@
   </head>
 
   <body class="min-h-screen bg-slate-50 text-slate-800">
-    <div class="flex flex-col md:flex-row min-h-screen">
+    <div class="flex min-h-screen flex-col md:flex-row">
       <!-- Sidebar -->
       <aside
-        class="flex flex-col gap-4 md:gap-8 md:w-56 shrink-0 p-4 text-white bg-linear-to-b from-emerald-800 to-emerald-900"
+        class="flex w-full shrink-0 flex-col gap-3 p-3 text-white bg-linear-to-b from-emerald-800 to-emerald-900 sm:p-4 md:sticky md:top-0 md:h-screen md:min-h-screen md:w-56 md:gap-8"
       >
-        <a href="../index.html" class="text-2xl font-extrabold px-2">
+        <a href="../index.html" class="px-2 text-2xl font-extrabold">
           money@
         </a>
 
+        <!-- Navigation -->
         <nav
-          class="flex flex-wrap md:flex-col gap-1 md:flex-1 text-sm font-medium"
+          class="flex flex-row flex-wrap gap-1 text-xs font-medium sm:text-sm md:flex-1 md:flex-col"
         >
           <a
             href="dashboard.html"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+            class="flex items-center gap-2 rounded-lg px-3 py-2.5 hover:bg-white/10 sm:gap-3"
           >
             <svg
-              class="w-4 h-4 shrink-0"
+              class="h-4 w-4 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -64,10 +65,10 @@
 
           <a
             href="categories.html"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+            class="flex items-center gap-2 rounded-lg px-3 py-2.5 hover:bg-white/10 sm:gap-3"
           >
             <svg
-              class="w-4 h-4 shrink-0"
+              class="h-4 w-4 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -80,10 +81,10 @@
 
           <a
             href="budget.html"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10"
+            class="flex items-center gap-2 rounded-lg px-3 py-2.5 hover:bg-white/10 sm:gap-3"
           >
             <svg
-              class="w-4 h-4 shrink-0"
+              class="h-4 w-4 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -93,47 +94,50 @@
             </svg>
             Budgets
           </a>
-
-          <a
-            id="logoutLink"
-            href="auth/login.html"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/10 md:mt-auto"
-          >
-            <svg
-              class="w-4 h-4 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9" />
-            </svg>
-            Log Out
-          </a>
         </nav>
+
+        <!-- Logout -->
+        <a
+          id="logoutLink"
+          href="auth/login.html"
+          class="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-medium hover:bg-white/10 sm:gap-3 sm:text-sm md:mt-auto"
+        >
+          <svg
+            class="h-4 w-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9" />
+          </svg>
+          Log Out
+        </a>
       </aside>
 
       <!-- Main Area -->
-      <div class="flex-1 min-w-0 p-3 sm:p-4 md:p-6">
+      <div class="min-w-0 flex-1 p-3 sm:p-5 md:p-6 lg:p-8">
         <!-- Navbar -->
-        <header class="flex flex-wrap items-center gap-4 mb-6">
-          <div class="ml-auto flex items-center gap-3 shrink-0">
+        <header class="mb-6 flex flex-wrap items-center gap-4">
+          <div class="ml-auto flex shrink-0 items-center gap-3">
             <div
               id="userInitial"
-              class="w-9 h-9 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center"
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-700 font-bold text-white"
             >
               G
             </div>
 
-            <span id="userName" class="hidden sm:inline text-sm font-semibold">
+            <span id="userName" class="hidden text-sm font-semibold sm:inline">
               Guest
             </span>
           </div>
         </header>
 
-        <main>
+        <main class="min-w-0">
           <!-- Page Title -->
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div
+            class="mb-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
+          >
             <div>
               <h1 class="text-2xl font-extrabold text-slate-900">Budgets</h1>
 
@@ -145,25 +149,27 @@
             <button
               id="newBudgetBtn"
               type="button"
-              class="btn bg-emerald-700 hover:bg-emerald-800 text-white border-none"
+              class="btn w-full border-none bg-emerald-700 text-white hover:bg-emerald-800 sm:w-auto"
             >
               + New Budget
             </button>
           </div>
 
           <!-- Budget Content -->
-          <div class="grid gap-4 xl:grid-cols-5 items-start">
+          <div
+            class="grid min-w-0 grid-cols-1 items-start gap-4 xl:grid-cols-5"
+          >
             <!-- Monthly Usage -->
-            <section class="card bg-white shadow-sm xl:col-span-2">
+            <section class="card min-w-0 bg-white shadow-sm xl:col-span-2">
               <div class="card-body">
                 <h2 class="card-title text-base">Monthly Budget Usage</h2>
 
                 <div
-                  class="flex flex-wrap items-center justify-center gap-6 py-4"
+                  class="flex flex-col items-center justify-center gap-6 py-4 sm:flex-row sm:flex-wrap"
                 >
                   <!-- Ring Chart -->
-                  <div class="relative w-36 h-36 shrink-0">
-                    <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                  <div class="relative h-36 w-36 shrink-0">
+                    <svg class="h-full w-full -rotate-90" viewBox="0 0 120 120">
                       <circle
                         cx="60"
                         cy="60"
@@ -194,8 +200,10 @@
                     </span>
                   </div>
 
-                  <div class="text-center sm:text-left min-w-0">
-                    <p id="totalAmounts" class="text-lg font-bold">$0 / $0</p>
+                  <div class="min-w-0 text-center sm:text-left">
+                    <p id="totalAmounts" class="break-words text-lg font-bold">
+                      $0 / $0
+                    </p>
 
                     <p id="totalLeft" class="text-sm text-slate-500">
                       $0 left this month
@@ -206,18 +214,18 @@
             </section>
 
             <!-- Budgets by Category -->
-            <section class="card bg-white shadow-sm xl:col-span-3">
+            <section class="card min-w-0 bg-white shadow-sm xl:col-span-3">
               <div class="card-body min-w-0">
                 <h2 class="card-title text-base">Budgets by Category</h2>
 
                 <!-- Search Budgets -->
-                <div class="mt-3">
+                <div class="mt-3 min-w-0">
                   <input
                     id="searchInput"
                     type="search"
                     placeholder="Search budgets by category..."
                     aria-label="Search budgets"
-                    class="input w-full bg-white border-slate-200 focus:outline-emerald-600"
+                    class="input w-full min-w-0 border-slate-200 bg-white focus:outline-emerald-600"
                   />
                 </div>
 
@@ -225,7 +233,7 @@
 
                 <p
                   id="emptyMessage"
-                  class="hidden text-center text-sm text-slate-500 py-6"
+                  class="hidden py-6 text-center text-sm text-slate-500"
                 ></p>
               </div>
             </section>
@@ -236,13 +244,13 @@
 
     <!-- Budget Row Template -->
     <template id="budgetRowTemplate">
-      <li class="py-3">
-        <div class="flex items-center justify-between gap-2 mb-1">
+      <li class="min-w-0 py-3">
+        <div class="mb-1 flex min-w-0 items-center justify-between gap-2">
           <span
-            class="row-category font-semibold text-sm truncate min-w-0"
+            class="row-category min-w-0 truncate text-sm font-semibold"
           ></span>
 
-          <div class="shrink-0 flex items-center">
+          <div class="flex shrink-0 items-center">
             <button type="button" class="edit-btn btn btn-ghost btn-xs">
               Edit
             </button>
@@ -256,17 +264,17 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 text-sm">
+        <div class="flex min-w-0 flex-wrap items-center gap-3 text-sm">
           <div
-            class="flex-1 min-w-20 h-2 rounded-full bg-slate-100 overflow-hidden"
+            class="h-2 min-w-20 flex-1 overflow-hidden rounded-full bg-slate-100"
           >
             <div class="row-bar h-full rounded-full"></div>
           </div>
 
-          <span class="row-percent w-12 text-right shrink-0"></span>
+          <span class="row-percent w-12 shrink-0 text-right"></span>
 
           <span
-            class="row-amounts w-full sm:w-auto sm:min-w-28 text-right font-semibold"
+            class="row-amounts w-full text-right font-semibold sm:w-auto sm:min-w-28"
           ></span>
         </div>
       </li>
@@ -274,8 +282,8 @@
 
     <!-- Add / Edit Budget Modal -->
     <dialog id="budgetModal" class="modal">
-      <div class="modal-box bg-white max-w-md w-11/12">
-        <h3 id="modalTitle" class="text-lg font-bold mb-4">New Budget</h3>
+      <div class="modal-box w-11/12 max-w-md bg-white">
+        <h3 id="modalTitle" class="mb-4 text-lg font-bold">New Budget</h3>
 
         <form id="budgetForm" class="space-y-4">
           <label class="block text-sm font-semibold">
@@ -287,11 +295,11 @@
               maxlength="30"
               required
               placeholder="e.g. Bills"
-              class="input w-full mt-1 bg-white"
+              class="input mt-1 w-full bg-white"
             />
           </label>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label class="block text-sm font-semibold">
               Spent ($)
 
@@ -301,7 +309,7 @@
                 min="0"
                 step="0.01"
                 readonly
-                class="input w-full mt-1 bg-slate-100 cursor-not-allowed"
+                class="input mt-1 w-full cursor-not-allowed bg-slate-100"
               />
             </label>
 
@@ -314,7 +322,7 @@
                 min="0.01"
                 step="0.01"
                 required
-                class="input w-full mt-1 bg-white"
+                class="input mt-1 w-full bg-white"
               />
             </label>
           </div>
@@ -322,7 +330,7 @@
           <label class="block text-sm font-semibold">
             Color
 
-            <select id="colorInput" class="select w-full mt-1 bg-white">
+            <select id="colorInput" class="select mt-1 w-full bg-white">
               <option value="#047857">Green</option>
               <option value="#f59e0b">Orange</option>
               <option value="#60a5fa">Blue</option>
@@ -333,14 +341,14 @@
 
           <p id="formError" class="text-sm font-semibold text-red-700"></p>
 
-          <div class="modal-action">
+          <div class="modal-action flex flex-wrap justify-end gap-2">
             <button id="cancelBtn" type="button" class="btn btn-ghost">
               Cancel
             </button>
 
             <button
               type="submit"
-              class="btn bg-emerald-700 hover:bg-emerald-800 text-white border-none"
+              class="btn border-none bg-emerald-700 text-white hover:bg-emerald-800"
             >
               Save
             </button>
